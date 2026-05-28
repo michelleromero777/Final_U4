@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Inicio — GymSystem{% endblock %}
+{% block content %}
+
+<div class="topbar">
+  <h4><i class="bi bi-grid-1x2 me-2"></i>Dashboard</h4>
+  <span class="text-muted small">Sistema Gimnasio · MySQL</span>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card stat-card p-3">
+      <div class="d-flex align-items-center gap-3">
+        <div class="stat-icon" style="background:#e0f2f1;">
+          <i class="bi bi-person-badge" style="color:#00796b;"></i>
+        </div>
+        <div>
+          <div class="fs-2 fw-bold text-dark">{{ stats.entrenadores }}</div>
+          <div class="text-muted small">Entrenadores</div>
+        </div>
+      </div>
+      <a href="{{ url_for('main.lista_entrenadores') }}" class="btn btn-sm btn-outline-secondary mt-3 w-100">Ver todos</a>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card stat-card p-3">
+      <div class="d-flex align-items-center gap-3">
+        <div class="stat-icon" style="background:#e8f5e9;">
+          <i class="bi bi-people" style="color:#388e3c;"></i>
+        </div>
+        <div>
+          <div class="fs-2 fw-bold text-dark">{{ stats.miembros }}</div>
+          <div class="text-muted small">Miembros</div>
+        </div>
+      </div>
+      <a href="{{ url_for('main.lista_miembros') }}" class="btn btn-sm btn-outline-secondary mt-3 w-100">Ver todos</a>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card stat-card p-3">
+      <div class="d-flex align-items-center gap-3">
+        <div class="stat-icon" style="background:#fff8e1;">
+          <i class="bi bi-card-checklist" style="color:#f57f17;"></i>
+        </div>
+        <div>
+          <div class="fs-2 fw-bold text-dark">{{ stats.membresias }}</div>
+          <div class="text-muted small">Membresías</div>
+        </div>
+      </div>
+      <a href="{{ url_for('main.lista_membresias') }}" class="btn btn-sm btn-outline-secondary mt-3 w-100">Ver todas</a>
+    </div>
+  </div>
+</div>
+
+<div class="card table-card p-4">
+  <h6 class="fw-bold text-muted mb-3 text-uppercase" style="font-size:.72rem;letter-spacing:1px;">Accesos rápidos</h6>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{{ url_for('main.nuevo_entrenador') }}" class="btn btn-sm btn-primary"><i class="bi bi-plus-circle me-1"></i>Nuevo entrenador</a>
+    <a href="{{ url_for('main.nuevo_miembro') }}"    class="btn btn-sm btn-primary"><i class="bi bi-plus-circle me-1"></i>Nuevo miembro</a>
+    <a href="{{ url_for('main.nueva_membresia') }}"  class="btn btn-sm btn-primary"><i class="bi bi-plus-circle me-1"></i>Nueva membresía</a>
+    <a href="{{ url_for('main.historial') }}"        class="btn btn-sm btn-outline-secondary"><i class="bi bi-clock-history me-1"></i>Historial</a>
+    <a href="{{ url_for('main.respaldos') }}"        class="btn btn-sm btn-outline-secondary"><i class="bi bi-cloud-arrow-down me-1"></i>Respaldos</a>
+  </div>
+</div>
+
+{% endblock %}

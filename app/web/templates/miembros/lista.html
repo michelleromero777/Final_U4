@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Miembros — GymSystem{% endblock %}
+{% block content %}
+
+<div class="topbar">
+  <h4><i class="bi bi-people me-2"></i>Miembros</h4>
+  <a href="{{ url_for('main.nuevo_miembro') }}" class="btn btn-primary btn-sm">
+    <i class="bi bi-plus-circle me-1"></i>Nuevo miembro
+  </a>
+</div>
+
+<div class="card table-card">
+  <div class="table-responsive">
+    <table class="table mb-0">
+      <thead>
+        <tr>
+          <th>ID</th><th>Nombre</th><th>Apellido</th>
+          <th>Email</th><th>Teléfono</th><th>Registro</th>
+          <th class="text-center">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in miembros %}
+        <tr>
+          <td class="text-muted">{{ m.id_miembro }}</td>
+          <td>{{ m.nombre }}</td>
+          <td>{{ m.apellido }}</td>
+          <td>{{ m.email or '—' }}</td>
+          <td>{{ m.telefono or '—' }}</td>
+          <td>{{ m.fecha_registro or '—' }}</td>
+          <td class="text-center">
+            <a href="{{ url_for('main.editar_miembro', id_miembro=m.id_miembro) }}"
+               class="btn btn-accion btn-outline-primary me-1"><i class="bi bi-pencil"></i></a>
+            <form method="POST" action="{{ url_for('main.eliminar_miembro', id_miembro=m.id_miembro) }}"
+                  class="d-inline" onsubmit="return confirm('¿Eliminar a {{ m.nombre }} {{ m.apellido }}?')">
+              <button class="btn btn-accion btn-outline-danger"><i class="bi bi-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-4">Sin registros</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if miembros %}
+  <div class="p-3 border-top">
+    <form method="POST" action="{{ url_for('main.truncar_miembros') }}"
+          onsubmit="return confirm('⚠️ ¿Truncar TODA la tabla de miembros?')">
+      <button class="btn btn-sm btn-outline-danger"><i class="bi bi-eraser me-1"></i>Truncar tabla</button>
+    </form>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}{{ accion }} Membresía — GymSystem{% endblock %}
+{% block content %}
+
+<div class="topbar">
+  <h4><i class="bi bi-card-checklist me-2"></i>{{ accion }} Membresía</h4>
+  <a href="{{ url_for('main.lista_membresias') }}" class="btn btn-sm btn-outline-secondary">
+    <i class="bi bi-arrow-left me-1"></i>Volver
+  </a>
+</div>
+
+<div class="card table-card p-4" style="max-width:560px;">
+  <form method="POST">
+
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Miembro <span class="text-danger">*</span></label>
+      <select name="id_miembro" class="form-select" required>
+        <option value="">— Seleccionar miembro —</option>
+        {% for m in miembros %}
+        <option value="{{ m.id_miembro }}"
+          {% if mem and mem.id_miembro == m.id_miembro %}selected{% endif %}>
+          {{ m.nombre }} {{ m.apellido }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Entrenador (opcional)</label>
+      <select name="id_entrenador" class="form-select">
+        <option value="">— Sin entrenador —</option>
+        {% for e in entrenadores %}
+        <option value="{{ e.id_entrenador }}"
+          {% if mem and mem.id_entrenador == e.id_entrenador %}selected{% endif %}>
+          {{ e.nombre }} {{ e.apellido }} — {{ e.especialidad or 'General' }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Tipo <span class="text-danger">*</span></label>
+      <select name="tipo" class="form-select" required>
+        {% for t in ['basica','estandar','premium'] %}
+        <option value="{{ t }}" {% if mem and mem.tipo == t %}selected{% endif %}>
+          {{ t|capitalize }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-6">
+        <label class="form-label fw-semibold">Fecha de inicio <span class="text-danger">*</span></label>
+        <input type="date" name="fecha_inicio" class="form-control"
+               value="{{ mem.fecha_inicio if mem else '' }}" required>
+      </div>
+      <div class="col-6">
+        <label class="form-label fw-semibold">Fecha de fin <span class="text-danger">*</span></label>
+        <input type="date" name="fecha_fin" class="form-control"
+               value="{{ mem.fecha_fin if mem else '' }}" required>
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label fw-semibold">Costo <span class="text-danger">*</span></label>
+      <div class="input-group">
+        <span class="input-group-text">$</span>
+        <input type="number" step="0.01" name="costo" class="form-control" min="0.01"
+               value="{{ mem.costo if mem else '' }}" required>
+      </div>
+    </div>
+
+    <div class="mb-4 form-check">
+      <input type="checkbox" name="activa" class="form-check-input" id="activa"
+             {% if not mem or mem.activa %}checked{% endif %}>
+      <label class="form-check-label" for="activa">Membresía activa</label>
+    </div>
+
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn btn-primary">
+        <i class="bi bi-check-circle me-1"></i>{{ accion }}
+      </button>
+      <a href="{{ url_for('main.lista_membresias') }}" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

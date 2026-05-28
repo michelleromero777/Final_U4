@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Membresías — GymSystem{% endblock %}
+{% block content %}
+
+<div class="topbar">
+  <h4><i class="bi bi-card-checklist me-2"></i>Membresías</h4>
+  <a href="{{ url_for('main.nueva_membresia') }}" class="btn btn-primary btn-sm">
+    <i class="bi bi-plus-circle me-1"></i>Nueva membresía
+  </a>
+</div>
+
+<div class="card table-card">
+  <div class="table-responsive">
+    <table class="table mb-0">
+      <thead>
+        <tr>
+          <th>ID</th><th>Miembro</th><th>Entrenador</th><th>Tipo</th>
+          <th>Inicio</th><th>Fin</th><th>Costo</th>
+          <th class="text-center">Activa</th><th class="text-center">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in membresias %}
+        <tr>
+          <td class="text-muted">{{ m.id_membresia }}</td>
+          <td>{{ m.miembro_nombre }}</td>
+          <td>{{ m.entrenador_nombre or '—' }}</td>
+          <td>
+            {% if m.tipo == 'premium' %}
+              <span class="badge bg-warning text-dark">Premium</span>
+            {% elif m.tipo == 'estandar' %}
+              <span class="badge bg-primary">Estándar</span>
+            {% else %}
+              <span class="badge bg-secondary">Básica</span>
+            {% endif %}
+          </td>
+          <td>{{ m.fecha_inicio }}</td>
+          <td>{{ m.fecha_fin }}</td>
+          <td>${{ "%.2f"|format(m.costo|float) }}</td>
+          <td class="text-center">
+            {% if m.activa %}
+              <span class="badge bg-success">Sí</span>
+            {% else %}
+              <span class="badge bg-danger">No</span>
+            {% endif %}
+          </td>
+          <td class="text-center">
+            <a href="{{ url_for('main.editar_membresia', id_membresia=m.id_membresia) }}"
+               class="btn btn-accion btn-outline-primary me-1"><i class="bi bi-pencil"></i></a>
+            <form method="POST" action="{{ url_for('main.eliminar_membresia', id_membresia=m.id_membresia) }}"
+                  class="d-inline" onsubmit="return confirm('¿Eliminar membresía #{{ m.id_membresia }}?')">
+              <button class="btn btn-accion btn-outline-danger"><i class="bi bi-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9" class="text-center text-muted py-4">Sin registros</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if membresias %}
+  <div class="p-3 border-top">
+    <form method="POST" action="{{ url_for('main.truncar_membresias') }}"
+          onsubmit="return confirm('⚠️ ¿Truncar TODA la tabla de membresías?')">
+      <button class="btn btn-sm btn-outline-danger"><i class="bi bi-eraser me-1"></i>Truncar tabla</button>
+    </form>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Entrenadores — GymSystem{% endblock %}
+{% block content %}
+
+<div class="topbar">
+  <h4><i class="bi bi-person-badge me-2"></i>Entrenadores</h4>
+  <a href="{{ url_for('main.nuevo_entrenador') }}" class="btn btn-primary btn-sm">
+    <i class="bi bi-plus-circle me-1"></i>Nuevo entrenador
+  </a>
+</div>
+
+<div class="card table-card">
+  <div class="table-responsive">
+    <table class="table mb-0">
+      <thead>
+        <tr>
+          <th>ID</th><th>Nombre</th><th>Apellido</th>
+          <th>Especialidad</th><th>Teléfono</th><th>Salario</th>
+          <th class="text-center">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in entrenadores %}
+        <tr>
+          <td class="text-muted">{{ e.id_entrenador }}</td>
+          <td>{{ e.nombre }}</td>
+          <td>{{ e.apellido }}</td>
+          <td>{{ e.especialidad or '—' }}</td>
+          <td>{{ e.telefono or '—' }}</td>
+          <td>${{ "%.2f"|format(e.salario|float) if e.salario else '—' }}</td>
+          <td class="text-center">
+            <a href="{{ url_for('main.editar_entrenador', id_entrenador=e.id_entrenador) }}"
+               class="btn btn-accion btn-outline-primary me-1"><i class="bi bi-pencil"></i></a>
+            <form method="POST" action="{{ url_for('main.eliminar_entrenador', id_entrenador=e.id_entrenador) }}"
+                  class="d-inline" onsubmit="return confirm('¿Eliminar a {{ e.nombre }} {{ e.apellido }}?')">
+              <button class="btn btn-accion btn-outline-danger"><i class="bi bi-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-4">Sin registros</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if entrenadores %}
+  <div class="p-3 border-top">
+    <form method="POST" action="{{ url_for('main.truncar_entrenadores') }}"
+          onsubmit="return confirm('⚠️ ¿Truncar TODA la tabla de entrenadores?')">
+      <button class="btn btn-sm btn-outline-danger"><i class="bi bi-eraser me-1"></i>Truncar tabla</button>
+    </form>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}
